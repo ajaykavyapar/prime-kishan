@@ -1,4 +1,4 @@
-# Ajay Ka Vyapar — GST Billing, Inventory & Accounting App
+# Prime Kishan — GST Billing, Inventory & Accounting App
 
 > **Smart, Cloud-Synced Indian GST Billing, Purchase Bill OCR, Inventory & Business Accounting** for **Windows Desktop**, **Android Mobile**, and **Web**.  
 > **Owner / Business Profile:** **Ajay Gupta** • **Premnagar Colony, Dharamjaigarh, Chhattisgarh**
@@ -7,13 +7,13 @@
 
 ## Downloads (Windows PC & Android Mobile)
 
-Get the latest prebuilt apps directly from the **[GitHub Releases](https://github.com/ajaykavyapar/ajay-ka-vyapar/releases)** page:
+Get the latest prebuilt apps directly from the **[GitHub Releases](https://github.com/ajaykavyapar/prime-kishan/releases)** page:
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Android Mobile** | `VyaparCloud-1.0.0.apk` | Install on Android 8.0+ (`com.vyaparcloud.app`), connect via Cloud or LAN Server URL |
-| **Windows PC (Installer)** | `VyaparCloud-Setup-1.0.0.exe` | Full Windows Desktop app with Start Menu & Desktop shortcut |
-| **Windows PC (Portable)** | `VyaparCloud-Portable-1.0.0.exe` | Run directly from any folder or USB drive without installation |
+| **Android Mobile** | `Prime-Kishan-1.0.0.apk` | Install on Android 8.0+ (`com.vyaparcloud.app`), ready with Cloud Sync & Google Sign-In |
+| **Windows PC (Installer)** | `Prime-Kishan-Setup-1.0.0.exe` | Full Windows Desktop app with Start Menu & Desktop shortcut |
+| **Windows PC (Portable)** | `Prime-Kishan-Portable-1.0.0.exe` | Run directly from any folder or USB drive without installation |
 
 ---
 
@@ -44,11 +44,9 @@ Get the latest prebuilt apps directly from the **[GitHub Releases](https://githu
 ---
 
 ## Mobile App Connection Guide
-1. Install `VyaparCloud-1.0.0.apk` on your Android phone.
-2. On the login screen, expand **Cloud / LAN Server URL**:
-   - **Cloud Server:** Enter your deployed `https://...` backend URL.
-   - **Same Wi-Fi PC Server:** Start the backend on your Windows PC (`npm start`) and enter `http://<YOUR-PC-IP>:4000`.
-3. Tap **Save & Test Connection** (`Connected (postgres)` / `Connected (sqlite)`), then sign in or launch your workspace.
+1. Install `Prime-Kishan-1.0.0.apk` on your Android phone.
+2. Tap **Continue with Google (Gmail)** or sign in with your email/password — it connects automatically to the cloud server (`https://ajay-ka-vyapar.onrender.com`).
+3. Optional (Self-Hosted / LAN): Expand **Connect Server** on the login screen to use your own server URL (`http://<YOUR-PC-IP>:4000`).
 
 ---
 

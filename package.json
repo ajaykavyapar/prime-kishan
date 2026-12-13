@@ -23,7 +23,7 @@
   },
   "build": {
     "appId": "com.vyaparcloud.desktop",
-    "productName": "VyaparCloud",
+    "productName": "Prime Kishan",
     "directories": {
       "output": "release"
     },
@@ -73,11 +73,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "VyaparCloud",
-      "artifactName": "VyaparCloud-Setup-${version}.exe"
+      "shortcutName": "Prime Kishan",
+      "artifactName": "Prime-Kishan-Setup-${version}.exe"
     },
     "portable": {
-      "artifactName": "VyaparCloud-Portable-${version}.exe"
+      "artifactName": "Prime-Kishan-Portable-${version}.exe"
     }
   },
   "dependencies": {

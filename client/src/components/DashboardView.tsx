@@ -54,7 +54,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 }) => {
   if (loading && !summary) {
     return (
-      <div className="p-8 text-center text-slate-500">Loading your VyaparCloud Home...</div>
+      <div className="p-8 text-center text-slate-500">Loading your Prime Kishan Home...</div>
     );
   }
 

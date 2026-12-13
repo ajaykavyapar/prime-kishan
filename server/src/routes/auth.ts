@@ -343,7 +343,7 @@ export function createAuthRouter(db: DbClient): Router {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Signing in to Ajay Ka Vyapar...</title>
+    <title>Signing in to Prime Kishan...</title>
     <style>
       body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
       .box { max-width: 360px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; }
@@ -353,8 +353,8 @@ export function createAuthRouter(db: DbClient): Router {
   <body>
     <div class="box">
       <h2 style="margin:0 0 8px;font-size:18px;">Completing Google Sign-In...</h2>
-      <p style="margin:0;color:#cbd5e1;font-size:13px;">Returning you to Ajay Ka Vyapar automatically.</p>
-      <a id="ret" class="btn" href="#">Open Ajay Ka Vyapar</a>
+      <p style="margin:0;color:#cbd5e1;font-size:13px;">Returning you to Prime Kishan automatically.</p>
+      <a id="ret" class="btn" href="#">Open Prime Kishan</a>
     </div>
     <script>
       (function() {

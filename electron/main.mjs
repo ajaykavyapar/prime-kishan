@@ -123,7 +123,7 @@ function createAppMenu(windowRef, baseUrl) {
           click: () => shell.openPath(app.getPath('userData')),
         },
         { type: 'separator' },
-        { role: 'quit', label: 'Exit VyaparCloud' },
+        { role: 'quit', label: 'Exit Prime Kishan' },
       ],
     },
     {
@@ -175,7 +175,7 @@ function createWindow(targetUrl) {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    title: 'VyaparCloud — GST Billing & Invoicing',
+    title: 'Prime Kishan — GST Billing & Invoicing',
     backgroundColor: '#f8fafc',
     show: false,
     ...(iconPath ? { icon: iconPath } : {}),
@@ -261,10 +261,10 @@ if (!gotSingleInstanceLock) {
       createWindow(targetUrl);
     } catch (err) {
       const msg = err instanceof Error ? err.stack || err.message : String(err);
-      console.error('VyaparCloud startup failure:', msg);
+      console.error('Prime Kishan startup failure:', msg);
       dialog.showErrorBox(
-        'VyaparCloud Startup Error',
-        `Could not start VyaparCloud Desktop.\n\n${msg}`,
+        'Prime Kishan Startup Error',
+        `Could not start Prime Kishan Desktop.\n\n${msg}`,
       );
       await shutdownBackend();
       app.quit();

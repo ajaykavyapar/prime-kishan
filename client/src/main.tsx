@@ -23,7 +23,7 @@ class AppErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-            <h1 className="text-lg font-bold text-rose-400">VyaparCloud encountered an error</h1>
+            <h1 className="text-lg font-bold text-rose-400">Prime Kishan encountered an error</h1>
             <p className="text-xs text-slate-300 break-words">{this.state.errorMessage}</p>
             <div className="flex flex-wrap gap-2">
               <button

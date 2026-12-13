@@ -145,11 +145,11 @@ export const AuthView: React.FC<AuthViewProps> = ({ externalError = '', onSucces
       <div className="order-2 lg:order-1 lg:w-1/2 p-6 sm:p-8 lg:p-14 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800">
         <div>
           <div className="flex items-center gap-3 mb-8">
-            <img src="/icon.svg" alt="Ajay Ka Vyapar Logo" className="w-11 h-11 rounded-xl shadow-lg" />
+            <img src="/icon.svg" alt="Prime Kishan Logo" className="w-11 h-11 rounded-xl shadow-lg" />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Ajay Ka Vyapar</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Prime Kishan</h1>
               <p className="text-xs text-blue-300 font-medium uppercase tracking-wider">
-                VyaparCloud • GST Billing &amp; Invoicing
+                Prime Kishan • GST Billing &amp; Invoicing
               </p>
             </div>
           </div>
@@ -196,10 +196,10 @@ export const AuthView: React.FC<AuthViewProps> = ({ externalError = '', onSucces
       <div className="order-1 lg:order-2 lg:w-1/2 p-4 sm:p-8 lg:p-12 flex items-center justify-center bg-slate-50 text-slate-900">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-7">
           <div className="flex items-center gap-3 mb-5">
-            <img src="/icon.svg" alt="Ajay Ka Vyapar" className="w-9 h-9 rounded-xl shadow-xs" />
+            <img src="/icon.svg" alt="Prime Kishan" className="w-9 h-9 rounded-xl shadow-xs" />
             <div>
               <h2 className="text-lg font-extrabold text-slate-900 leading-tight">
-                {mode === 'login' ? 'Sign in to Ajay Ka Vyapar' : 'Create Your Vyapar Account'}
+                {mode === 'login' ? 'Sign in to Prime Kishan' : 'Create Your Prime Kishan Account'}
               </h2>
               <p className="text-xs text-slate-500">
                 Use your Gmail / Google account or email to access your business

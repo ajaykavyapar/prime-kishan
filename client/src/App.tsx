@@ -490,7 +490,7 @@ export function App() {
   if (booting) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#1e2636] text-white text-sm">
-        Connecting to VyaparCloud...
+        Connecting to Prime Kishan...
       </div>
     );
   }
@@ -543,9 +543,9 @@ export function App() {
         <div className="p-3.5 border-b border-slate-700/70 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <img src="/icon.svg" alt="VyaparCloud" className="w-8 h-8 rounded-lg" />
+              <img src="/icon.svg" alt="Prime Kishan" className="w-8 h-8 rounded-lg" />
               <div>
-                <div className="font-extrabold text-sm text-white tracking-tight">VyaparCloud</div>
+                <div className="font-extrabold text-sm text-white tracking-tight">Prime Kishan</div>
                 <div className="text-[10px] text-emerald-400 flex items-center gap-1">
                   <Cloud className="w-3 h-3" /> Cloud Synced
                 </div>

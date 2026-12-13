@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ajay Ka Vyapar</string>
-    <string name="title_activity_main">Ajay Ka Vyapar</string>
+    <string name="app_name">Prime Kishan</string>
+    <string name="title_activity_main">Prime Kishan</string>
     <string name="package_name">com.vyaparcloud.app</string>
     <string name="custom_url_scheme">ajaykavyapar</string>
 </resources>

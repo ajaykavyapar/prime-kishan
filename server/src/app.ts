@@ -31,11 +31,11 @@ export function createApp(db: DbClient): express.Express {
   app.get('/privacy', (_req, res) => {
     res.type('html').send(`<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — Ajay Ka Vyapar</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — Prime Kishan</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1e293b">
-<h1>Privacy Policy — Ajay Ka Vyapar</h1>
+<h1>Privacy Policy — Prime Kishan</h1>
 <p><strong>Effective Date:</strong> December 13, 2026</p>
-<p>Ajay Ka Vyapar (VyaparCloud GST Billing &amp; Invoicing) respects your privacy. When you sign in with Google (Gmail) or Email, we only access your name and email address to create and secure your workspace and sync your business billing records across your devices.</p>
+<p>Prime Kishan (GST Billing &amp; Invoicing) respects your privacy. When you sign in with Google (Gmail) or Email, we only access your name and email address to create and secure your workspace and sync your business billing records across your devices.</p>
 <h2>Data Usage &amp; Storage</h2>
 <ul>
 <li>Your Google email and profile name are used strictly for authentication and account identification.</li>

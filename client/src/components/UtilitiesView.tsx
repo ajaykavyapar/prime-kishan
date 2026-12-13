@@ -516,7 +516,7 @@ export const UtilitiesView: React.FC<{
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
             <h3 className="text-sm font-bold text-slate-900">Restore Parties &amp; Items</h3>
             <p className="text-xs text-slate-500">
-              Import parties and items from an exported VyaparCloud JSON backup into this company.
+              Import parties and items from an exported Prime Kishan JSON backup into this company.
             </p>
             <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">
               <RefreshCw className="w-3.5 h-3.5" /> Select Backup JSON

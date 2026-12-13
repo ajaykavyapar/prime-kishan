@@ -13,6 +13,7 @@ import { createPartiesRouter } from './routes/parties.js';
 
 export function createApp(db: DbClient): express.Express {
   const app = express();
+  app.set('trust proxy', 1);
 
   const corsOrigin = process.env.CORS_ORIGIN?.trim();
   app.use(

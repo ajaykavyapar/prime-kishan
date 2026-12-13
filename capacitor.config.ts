@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.vyaparcloud.app',
-  appName: 'VyaparCloud',
+  appName: 'Ajay Ka Vyapar',
   webDir: 'client/dist',
   server: {
     androidScheme: 'http',

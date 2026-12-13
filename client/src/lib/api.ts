@@ -301,11 +301,57 @@ export interface VyaparReportsPayload {
   stockItems: Array<Item & { stockValue: number }>;
 }
 
+export interface OAuthCallbackParams {
+  accessToken: string;
+  googleHandoff: string;
+  error: string;
+}
+
+export function extractOAuthParams(rawUrlOrHash: string): OAuthCallbackParams {
+  const result: OAuthCallbackParams = { accessToken: '', googleHandoff: '', error: '' };
+  if (!rawUrlOrHash) return result;
+  const qIdx = rawUrlOrHash.indexOf('?');
+  const hIdx = rawUrlOrHash.indexOf('#');
+  const queryStr = qIdx >= 0 ? rawUrlOrHash.slice(qIdx + 1, hIdx >= 0 && hIdx > qIdx ? hIdx : undefined) : '';
+  const hashStr = hIdx >= 0 ? rawUrlOrHash.slice(hIdx + 1) : '';
+  const qParams = new URLSearchParams(queryStr);
+  const hParams = new URLSearchParams(hashStr);
+  result.accessToken = hParams.get('access_token') || qParams.get('access_token') || '';
+  result.googleHandoff = hParams.get('google_handoff') || qParams.get('google_handoff') || '';
+  result.error =
+    hParams.get('google_error') ||
+    qParams.get('google_error') ||
+    hParams.get('error_description') ||
+    qParams.get('error_description') ||
+    hParams.get('error') ||
+    qParams.get('error') ||
+    '';
+  return result;
+}
+
 export const apiClient = {
   health() {
     return request<{ ok: boolean; service: string; dbDialect: string; timestamp: string }>(
       '/api/health',
     );
+  },
+
+  authProviders() {
+    return request<{
+      googleEnabled: boolean;
+      googleMode: 'direct' | 'supabase' | 'none';
+      supabaseUrl: string;
+    }>('/api/auth/providers');
+  },
+
+  googleAuthUrl(platform: 'web' | 'android', origin?: string) {
+    const qs = new URLSearchParams({ platform });
+    if (origin) qs.set('origin', origin);
+    return request<{ authUrl: string }>(`/api/auth/google/url?${qs.toString()}`);
+  },
+
+  completeGoogleAuth(payload: { supabaseAccessToken?: string; googleHandoff?: string }) {
+    return request<AuthResponse>('/api/auth/google', { method: 'POST', body: payload });
   },
 
   register(payload: {

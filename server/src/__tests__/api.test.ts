@@ -845,4 +845,14 @@ describe('VyaparCloud API integration', () => {
     expect(docAfterDel.data.document.balanceDue).toBe(1180);
     expect(docAfterDel.data.document.status).toBe('UNPAID');
   });
+
+  it('exposes auth providers status and renders safe Android OAuth callback bridge', async () => {
+    const prov = await api<{ googleEnabled: boolean; googleMode: string }>('/api/auth/providers');
+    expect(prov.status).toBe(200);
+    expect(typeof prov.data.googleEnabled).toBe('boolean');
+
+    const cb = await api<string>('/api/auth/google/callback?platform=android');
+    expect(cb.status).toBe(200);
+    expect(String(cb.data)).toContain('ajaykavyapar://auth-callback');
+  });
 });

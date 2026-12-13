@@ -82,6 +82,8 @@
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
     "@capacitor/cli": "9.2.0",
     "@capacitor/core": "9.2.0",
     "@tesseract.js-data/eng": "^1.0.0",

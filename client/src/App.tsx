@@ -58,7 +58,13 @@ import { ReportsView } from './components/ReportsView.js';
 import { SettingsView } from './components/SettingsView.js';
 import { UploadPurchaseBillModal } from './components/UploadPurchaseBillModal.js';
 import { UtilitiesView } from './components/UtilitiesView.js';
-import { apiClient, getStoredToken, setStoredToken } from './lib/api.js';
+import {
+  apiClient,
+  extractOAuthParams,
+  getStoredToken,
+  isNativeMobileApp,
+  setStoredToken,
+} from './lib/api.js';
 import { DOCUMENT_TYPE_META } from './lib/formatters.js';
 
 type NavView =
@@ -115,6 +121,7 @@ function getDateRangeForTimeframe(tf: HomeTimeframe): { from: string; to: string
 
 export function App() {
   const [booting, setBooting] = useState(true);
+  const [authError, setAuthError] = useState('');
   const [user, setUser] = useState<User | null>(null);
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [activeBusinessId, setActiveBusinessId] = useState<string>('');
@@ -189,28 +196,97 @@ export function App() {
     };
   }, [addMoreOpen]);
 
-  useEffect(() => {
-    const token = getStoredToken();
-    if (!token) {
-      setBooting(false);
-      return;
+  const handleOAuthCallbackUrl = useCallback(async (rawUrl: string): Promise<boolean> => {
+    const { accessToken, googleHandoff, error } = extractOAuthParams(rawUrl);
+    if (error) {
+      setAuthError(error);
+      if (typeof window !== 'undefined' && (window.location.hash || window.location.search)) {
+        window.history.replaceState({}, document.title, window.location.pathname || '/');
+      }
+      return true;
     }
-    apiClient
-      .me()
-      .then((res) => {
+    if (!accessToken && !googleHandoff) return false;
+    setAuthError('');
+    setBooting(true);
+    try {
+      const res = await apiClient.completeGoogleAuth(
+        googleHandoff ? { googleHandoff } : { supabaseAccessToken: accessToken },
+      );
+      const list = Array.isArray(res?.businesses) ? res.businesses : [];
+      if (!res?.token || !res?.user || list.length === 0) {
+        throw new Error('Could not load workspace after Google login.');
+      }
+      setStoredToken(res.token);
+      setUser(res.user);
+      setBusinesses(list);
+      setActiveBusinessId(list[0].id);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Google sign-in failed');
+    } finally {
+      if (typeof window !== 'undefined' && (window.location.hash || window.location.search)) {
+        window.history.replaceState({}, document.title, window.location.pathname || '/');
+      }
+      setBooting(false);
+    }
+    return true;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    let removeUrlListener: (() => void) | undefined;
+
+    (async () => {
+      const handledInitial = await handleOAuthCallbackUrl(window.location.href);
+      if (handledInitial || !active) return;
+
+      const token = getStoredToken();
+      if (!token) {
+        setBooting(false);
+        return;
+      }
+      try {
+        const res = await apiClient.me();
         const list = Array.isArray(res?.businesses) ? res.businesses : [];
         if (!res?.user || list.length === 0) {
           throw new Error('Invalid session');
         }
-        setUser(res.user);
-        setBusinesses(list);
-        setActiveBusinessId(list[0].id);
-      })
-      .catch(() => {
+        if (active) {
+          setUser(res.user);
+          setBusinesses(list);
+          setActiveBusinessId(list[0].id);
+        }
+      } catch {
         setStoredToken('');
-      })
-      .finally(() => setBooting(false));
-  }, []);
+      } finally {
+        if (active) setBooting(false);
+      }
+    })();
+
+    if (isNativeMobileApp()) {
+      Promise.all([import('@capacitor/app'), import('@capacitor/browser')])
+        .then(async ([{ App: CapApp }, { Browser }]) => {
+          const handle = await CapApp.addListener('appUrlOpen', async ({ url }) => {
+            if (url && url.startsWith('ajaykavyapar://auth-callback')) {
+              try {
+                await Browser.close();
+              } catch {
+                // Ignore if Custom Tab already closed
+              }
+              await handleOAuthCallbackUrl(url);
+            }
+          });
+          removeUrlListener = () => {
+            handle.remove().catch(() => undefined);
+          };
+        })
+        .catch(() => undefined);
+    }
+
+    return () => {
+      active = false;
+      removeUrlListener?.();
+    };
+  }, [handleOAuthCallbackUrl]);
 
   const refreshBusinessData = useCallback(
     async (businessId: string, tf: HomeTimeframe = homeTimeframe) => {
@@ -422,7 +498,9 @@ export function App() {
   if (!user || !activeBusiness) {
     return (
       <AuthView
+        externalError={authError}
         onSuccess={({ user: u, businesses: b }) => {
+          setAuthError('');
           const list = Array.isArray(b) ? b : [];
           setUser(u);
           setBusinesses(list);

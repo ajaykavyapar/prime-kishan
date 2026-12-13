@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://freetopup07-bot.github.io/ajay-ka-vyapar/sitemap.xml
+Sitemap: https://ajaykavyapar.github.io/ajay-ka-vyapar/sitemap.xml

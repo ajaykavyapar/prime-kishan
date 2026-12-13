@@ -1,4 +1,4 @@
-# Ajay Ka Vyapar — VyaparCloud GST Billing, Inventory & Accounting Suite
+# Ajay Ka Vyapar — GST Billing, Inventory & Accounting App
 
 > **Smart, Cloud-Synced Indian GST Billing, Purchase Bill OCR, Inventory & Business Accounting** for **Windows Desktop**, **Android Mobile**, and **Web**.  
 > **Owner / Business Profile:** **Ajay Gupta** • **Premnagar Colony, Dharamjaigarh, Chhattisgarh**
@@ -7,7 +7,7 @@
 
 ## Downloads (Windows PC & Android Mobile)
 
-Get the latest prebuilt apps directly from the **[GitHub Releases](https://github.com/freetopup07-bot/ajay-ka-vyapar/releases)** page:
+Get the latest prebuilt apps directly from the **[GitHub Releases](https://github.com/ajaykavyapar/ajay-ka-vyapar/releases)** page:
 
 | Platform | File | Notes |
 | --- | --- | --- |

@@ -1,0 +1,49 @@
+name: Build & Upload Windows Release EXEs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create safe client-only placeholder env for desktop packaging
+        shell: pwsh
+        run: |
+          Set-Content -Path ".env" -Value "NODE_ENV=production"
+
+      - name: Build client & server (pre-configured with Live Cloud URL)
+        env:
+          VITE_API_BASE_URL: https://ajay-ka-vyapar.onrender.com
+        run: npm run build
+
+      - name: Package Windows NSIS Setup & Portable EXEs
+        run: npx electron-builder --win --config.directories.output=release-win
+
+      - name: Upload Prime Kishan EXEs to Release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release delete-asset v1.0.0 VyaparCloud-Setup-1.0.0.exe --yes 2>$null; $true
+          gh release delete-asset v1.0.0 VyaparCloud-Portable-1.0.0.exe --yes 2>$null; $true
+          gh release upload v1.0.0 "release-win/Prime-Kishan-Setup-1.0.0.exe" "release-win/Prime-Kishan-Portable-1.0.0.exe" --clobber

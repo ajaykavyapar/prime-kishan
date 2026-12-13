@@ -1,73 +1,97 @@
-# VyaparCloud — Cloud GST Billing & Invoicing (Windows PWA + Web App)
+# Ajay Ka Vyapar — VyaparCloud GST Billing, Inventory & Accounting Suite
 
-A full-stack, Vyapar-style **Cloud GST Billing, Inventory & Accounting** web application and **Windows installable PWA** built with React, TypeScript, Tailwind CSS, Express, and a dual PostgreSQL / built-in `node:sqlite` backend.
+> **Smart, Cloud-Synced Indian GST Billing, Purchase Bill OCR, Inventory & Business Accounting** for **Windows Desktop**, **Android Mobile**, and **Web**.  
+> **Owner / Business Profile:** **Ajay Gupta** • **Premnagar Colony, Dharamjaigarh, Chhattisgarh**
 
-## Features Matching Vyapar Windows Desktop
+---
 
-- **Vyapar Windows Shell & Navigation**
-  - Dark charcoal/navy sidebar (`#1e2636`) with company switcher, **Open Anything** search, collapsible **Sale**, **Purchase & Expense**, and **Cash & Bank** groups with inline `+` quick-create buttons
-  - Top toolbar with **`+ Add Sale`** (`Alt+S`), **`+ Add Purchase`** (`Alt+P`), **`+ Add More`** dropdown, **POS Mode**, and built-in **Quick Calculator**
-  - **Multi-Tab Open Bills Strip** so multiple invoices, estimates, or purchases stay open simultaneously
-  - **Home Dashboard** with Vyapar **Timeframe Filter** (`All Time`, `This Month`, `Last Month`, `This Financial Year (Apr–Mar)`) and live KPIs
-- **Complete Sales & Purchase Document Suite**
-  - **Sale Invoices** (`TAX_INVOICE`) with Vyapar-style **Credit / Cash** switch, barcode/SKU quick-scan bar, **Batch/Expiry/MRP** & line **Description** fields, and **Party Current Balance** badge
-  - **Estimates / Quotations**, **Sale Orders**, and **Delivery Challans** — each with 1-click **Convert to Sale Invoice**
-  - **Sale Return / Credit Notes**, **Purchase Bills** (with Input GST/ITC tracking), **Upload Purchase Bill** (attach/preview supplier photos, PDFs, or e-Invoice JSON with metadata auto-fill), and **Purchase Return / Debit Notes**
-  - **POS Counter Mode** (`POSView`) with barcode/SKU enter-to-add, quick item grid, cash tendered & change calculator, and 1-click Thermal print
-- **Split-Pane Master-Detail Views**
-  - **Parties**: Left list with green **"You'll Get"** / red **"You'll Pay"** balances; right detail pane with WhatsApp payment reminders, Payment In/Out buttons, and full party transaction ledger
-  - **Items & Inventory**: Left item list with low-stock indicators; right detail pane with **Adjust Stock** (`ADD`/`REDUCE`), Batch/Expiry/MRP metadata, stock valuation, wholesale/purchase/sale rates, and item movement history
-- **Cash, Bank, Cheques, Loans, Income & Expenses**
-  - **Payment-In Receipts** and **Payment-Out Vouchers** (linked to unpaid invoices/purchases or on account)
-  - **Business Expenses** (with category & optional GST ITC) and **Other Income** tracking
-  - **Cash & Bank Accounts** with automatic Cash-in-Hand, **Adjust Cash** (`ADD`/`REDUCE`), and Bank balance tracking
-  - **Cheques** tracking (Received/Issued with Pending → Deposited → Cleared / Bounced status actions)
-  - **Loan Accounts** with principal, interest rate, outstanding balance, and 1-click **Record EMI / Repayment**
-- **Utilities Hub**
-  - **Bulk Update Items** (edit HSN, Sale/Purchase/Wholesale/MRP, GST%, Tax-Inclusive flag, and Stock in one grid)
-  - **CSV Import** for Items and Parties
-  - **Barcode Generator** for printable item/SKU label sheets
-  - **Backup & Restore** (full JSON workspace export and restore/merge)
-- **Reports Hub**
-  - **GSTR-1** (B2B, B2CL, B2CS, CDNR, HSN Summary + JSON export), **GSTR-3B Summary** (Outward Tax vs Input ITC vs Net Payable)
-  - **Profit & Loss**, **Bill-Wise Profit**, **Item-Wise Sale**, **All Parties Summary**, **Day Book**, **Cash Flow**, **Balance Sheet**, **Sale & Purchase Registers**, and **Stock Summary**
-- **Print Themes, Branding & UPI QR**
-  - **Classic GST**, **Tally Theme**, **Modern Theme**, **French Elite**, **A5 Half-Page**, **Thermal 3" (80mm)**, and **Thermal 2" (58mm)**
-  - Configurable settings for **Enable Batch & Expiry**, **Enable MRP Column**, and **Show Party Balance on Print**
-  - Company **Logo** & **Digital Signature** upload, **Original / Duplicate / Triplicate** copy selector, offline dynamic **UPI Payment QR**, and WhatsApp summary copy
+## Downloads (Windows PC & Android Mobile)
 
-## Quick Start (Local Windows / Dev)
+Get the latest prebuilt apps directly from the **[GitHub Releases](https://github.com/freetopup07-bot/ajay-ka-vyapar/releases)** page:
+
+| Platform | File | Notes |
+| --- | --- | --- |
+| **Android Mobile** | `VyaparCloud-1.0.0.apk` | Install on Android 8.0+ (`com.vyaparcloud.app`), connect via Cloud or LAN Server URL |
+| **Windows PC (Installer)** | `VyaparCloud-Setup-1.0.0.exe` | Full Windows Desktop app with Start Menu & Desktop shortcut |
+| **Windows PC (Portable)** | `VyaparCloud-Portable-1.0.0.exe` | Run directly from any folder or USB drive without installation |
+
+---
+
+## Key Features
+
+### 1. Complete Indian GST Billing & Document Suite
+- **All Document Types:** Tax Invoices, Estimates / Quotations, Sale Orders, Delivery Challans, Credit Notes (Sale Return), Debit Notes (Purchase Return), and Purchase Bills.
+- **1-Click Conversion:** Convert Estimates, Sale Orders, and Delivery Challans directly into GST Tax Invoices.
+- **GST Compliance:** Automatic CGST + SGST (Intra-State) vs IGST (Inter-State) calculation across 38 Indian States & UTs, Mod-36 GSTIN checksum validation, Cess, auto round-off, and Regular / Composition scheme handling.
+- **Multi-Tab Workspace:** Keep multiple Sale & Purchase bills open simultaneously with keyboard shortcuts (`Alt+S` New Sale, `Alt+P` New Purchase).
+
+### 2. Smart Purchase Bill Scanner (PDF / Busy / e-Invoice JSON / OCR)
+- Upload supplier bill images, Busy/Tally PDFs, or GST e-Invoice JSON files to auto-extract supplier details, bill number, date, freight/additional charges, HSN, quantity, purchase rate, and GST%.
+- **Editable Sale Price & Margin % Before Saving:** Review and adjust each item's `Sale Price ₹` or apply a bulk `Sale Margin %` (`Apply All`) right inside the scan preview before stock enters inventory.
+- **Auto Inventory & Supplier Sync:** Automatically creates new suppliers/items when needed and updates item stock quantities and purchase/sale rates transactionally.
+
+### 3. POS Counter, Thermal & A4 Printing + UPI QR
+- **POS Billing Mode:** Barcode/SKU quick-scan bar, fast item cards, cash tendered & change calculator, and 1-click receipt print.
+- **Print Templates:** Classic GST, Tally Theme, Modern Theme, French Elite, A5 Half-Page, Thermal 3" (80mm), and Thermal 2" (58mm).
+- **Dynamic UPI Payment QR:** Built-in UPI QR generation on invoices along with company Logo, Digital Signature, and Original/Duplicate/Triplicate copy selectors.
+
+### 4. Inventory, Parties, Banking & Financial Reports
+- **Parties Ledger:** Receivable ("You'll Get") & Payable ("You'll Pay") tracking, opening balances, WhatsApp reminders, and transaction history.
+- **Items & Stock Control:** Stock Add/Reduce adjustments, low-stock alerts, MRP/Batch/Expiry tracking, Bulk Item Update grid, CSV Import/Export, and printable Barcode label sheets.
+- **Cash & Bank Operations:** Cash-in-Hand adjustments, multiple Bank Accounts, Payment-In / Payment-Out vouchers linked to bills, PDC Cheques register, Business Expenses, Other Income, and Loan / EMI tracking.
+- **Tax & Business Reports:** GSTR-1 (B2B, B2CL, B2CS, CDNR, HSN Summary + JSON export), GSTR-3B (Outward Tax vs Input ITC vs Net Payable), Profit & Loss, Bill-Wise Profit, Item-Wise Sale, Day Book, Cash Flow, Balance Sheet, and Stock Valuation.
+
+---
+
+## Mobile App Connection Guide
+1. Install `VyaparCloud-1.0.0.apk` on your Android phone.
+2. On the login screen, expand **Cloud / LAN Server URL**:
+   - **Cloud Server:** Enter your deployed `https://...` backend URL.
+   - **Same Wi-Fi PC Server:** Start the backend on your Windows PC (`npm start`) and enter `http://<YOUR-PC-IP>:4000`.
+3. Tap **Save & Test Connection** (`Connected (postgres)` / `Connected (sqlite)`), then sign in or launch your workspace.
+
+---
+
+## Tech Stack
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite, Lucide Icons
+- **Backend API:** Node.js, Express, Zod, JWT Auth (`server/`)
+- **Database:** PostgreSQL (Supabase-ready via `DATABASE_URL`) or built-in `node:sqlite` (`server/src/db.ts`)
+- **Desktop & Mobile:** Electron (`electron/`) + Capacitor Android (`android/`)
+- **OCR / PDF:** `pdf-parse`, `pdfjs-dist`, `tesseract.js`
+
+---
+
+## Developer Quick Start & Build Commands
 
 ```bash
+# 1. Configure environment (.env is excluded from git for security)
+cp .env.example .env
+
+# 2. Install dependencies & run development mode
 npm install
 npm run dev
 ```
 
-- Frontend dev server: `http://localhost:5173`
-- Backend API server: `http://localhost:4000`
-- Click **"Launch Instant Demo Workspace"** on the login screen to load prebuilt GST invoices, estimates, purchase bills, parties, items, bank account, and expenses.
-
-## Production Build & Windows PWA Install
-
+### Verification & Production Builds
 ```bash
+# Typecheck shared, server, and client
+npm run typecheck
+
+# Run unit & API integration tests
+npm test
+
+# Build frontend & backend for production
 npm run build
 npm start
+
+# Package Windows Desktop installers (.exe)
+npm run dist
+
+# Sync & build Android APK
+npx cap sync android
+cd android && ./gradlew assembleDebug
 ```
 
-Open `http://localhost:4000` in Microsoft Edge or Google Chrome on Windows and click **Install Windows App** (or the address bar install button) to run it as a standalone Windows app.
+---
 
-## Cloud Deployment (Docker + PostgreSQL)
-
-Copy `.env.example` to `.env`, set `JWT_SECRET` and `DATABASE_URL=postgres://...`, or run:
-
-```bash
-docker compose up --build -d
-```
-
-## Verification Commands
-
-```bash
-npm run typecheck
-npm test
-npm run build
-```
+**Maintained for:** **Ajay Gupta** — *Premnagar Colony, Dharamjaigarh, Chhattisgarh*

@@ -37,7 +37,7 @@ jobs:
         run: npm run build
 
       - name: Package Windows NSIS Setup & Portable EXEs
-        run: npx electron-builder --win --config.directories.output=release-win
+        run: npx electron-builder --win --publish never --config.directories.output=release-win
 
       - name: Upload Prime Kishan EXEs to Release v1.0.0
         env:

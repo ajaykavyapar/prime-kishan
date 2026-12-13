@@ -1,0 +1,49 @@
+{
+  "id": "/",
+  "name": "VyaparCloud — GST Billing & Invoicing",
+  "short_name": "VyaparCloud",
+  "description": "Cloud-based Indian GST Billing, Tax Invoices, Estimates, Credit/Debit Notes, A4 & Thermal Print App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Tax Invoice",
+      "short_name": "New Invoice",
+      "url": "/?action=new-invoice"
+    },
+    {
+      "name": "New Estimate",
+      "short_name": "Estimate",
+      "url": "/?action=new-estimate"
+    }
+  ]
+}
